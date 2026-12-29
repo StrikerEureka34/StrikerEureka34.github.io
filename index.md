@@ -7,7 +7,7 @@ layout: default
 
 I'm a developer and AI engineer. I write here about things I build and tech I figure out along the way. The code is on [GitHub](https://github.com/StrikerEureka34), and I'm on [LinkedIn](https://linkedin.com/in/ayush-kumar-607a382a5) too.
 
-## $ ls posts/
+## <span class="prompt">$</span> ls posts/
 
 <ul>
 {% assign posts = site.entries | sort: "date" | reverse %}
@@ -15,5 +15,7 @@ I'm a developer and AI engineer. I write here about things I build and tech I fi
   <li><a href="{{ post.url }}">{{ post.title }}</a>. {{ post.description }} <span class="small">{{ post.date | date: "%-d %b %Y" }}</span></li>
 {% endfor %}
 </ul>
+
+<p><span class="prompt">$</span> <span class="cursor"></span></p>
 
 </div>
