@@ -1,0 +1,1 @@
+I'm a developer and AI engineer. I write here about things I build and tech I figure out along the way. The code is on [GitHub](https://github.com/StrikerEureka34), and I'm on [LinkedIn](https://linkedin.com/in/ayush-kumar-607a382a5) too.

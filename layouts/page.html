@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ if or (not .Title) .Date.IsZero (not .Section) }}
+  {{ errorf "%s needs a title, a name like 2027-01-05-short-name.md, and to be inside one of the section folders" .File.Path }}
+{{ end }}
+<p><a href="/">~/ayush</a> / <a href="{{ .CurrentSection.RelPermalink }}">{{ .Section }}</a> / {{ .Slug }}</p>
+
+<h1>{{ .Title }}</h1>
+<p class="small">{{ .Date.Format "2 January 2006" }}</p>
+
+{{ .Content }}
+
+<p class="end"><span class="prompt">$</span> <a href="{{ .CurrentSection.RelPermalink }}">cd ..</a></p>
+{{ end }}

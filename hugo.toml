@@ -1,0 +1,25 @@
+baseURL = "https://strikereureka34.github.io/"
+title = "Ayush Kumar"
+locale = "en-US"
+buildFuture = true  # a post dated today can still be tomorrow for GitHub
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+description = "Developer and AI engineer"
+
+# the date and link of a post come from its file name
+[frontmatter]
+date = [":filename", ":default"]
+
+# /santa/ and not /trial-and-error/santa/
+[[permalinks]]
+pattern = "/:slug/"
+[permalinks.target]
+kind = "page"
+
+# posts can have their own HTML and scripts, the Santa one needs it
+[security]
+allowContent = ["! ^text/org$"]
+
+[markup.goldmark.renderer]
+unsafe = true
