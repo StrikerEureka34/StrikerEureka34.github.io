@@ -4,18 +4,19 @@ description: "No JavaScript, no packages, one SVG file and a bit of Bézier math
 images: [preview.png]
 ---
 <style>
-figure { margin: 20px 0; }
+h2 { clear: both; }
+figure { margin: 40px 0; }
 figure svg { display: block; width: 100%; height: auto; }
 #stage1 svg, #stage2 svg { border: 1px solid var(--line); }
-figcaption { margin-top: 6px; }
-.right { float: right; width: 300px; margin: 4px 0 16px 32px; }
+figcaption { margin-top: 14px; }
+.right { float: right; width: 300px; margin: 4px 0 72px 36px; }
 
 button, select { font: inherit; padding: 4px 10px; }
 label { display: inline-block; padding: 6px 20px 6px 0; }
 input[type=checkbox] { width: 17px; height: 17px; vertical-align: -3px; }
 input[type=range] { vertical-align: middle; height: 32px; }
-#stage2 { margin-bottom: 6px; }
-.play { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+#stage2 { margin-bottom: 14px; }
+.play { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
 .play input { flex: 1; min-width: 0; }
 
 .xray .win { opacity: .2; }
@@ -26,12 +27,13 @@ input[type=range] { vertical-align: middle; height: 32px; }
 .magnet:focus-visible .ring { stroke: var(--ink); stroke-width: 3; }
 #graph text { font-size: 15px; fill: var(--soft); }
 .lanes { clear: both; max-width: 660px; }
+#lane1 { margin-top: 24px; }
 
 .road { position: relative; height: 105px; overflow: hidden; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .road svg { position: absolute; bottom: 0; left: 0; width: 170px; height: auto; visibility: hidden; }
 
 @media (max-width: 640px) {
-  .right { float: none; width: auto; max-width: 320px; margin: 20px 0; }
+  .right { float: none; width: auto; max-width: 320px; margin: 32px 0; }
 }
 </style>
 
@@ -101,7 +103,8 @@ input[type=range] { vertical-align: middle; height: 32px; }
          = .3125
 distance = .375(.7) + .375(1) + .125
          = .7625</pre>
-<p>So 31% of the way through the time, he's already covered 76% of the distance. His move is 1.75 seconds and 430 pixels across. That's about 328 pixels in the first 0.55 seconds, and the other 1.2 seconds go on the last 102.</p>
+<p>So 31% of the way through the time, he's already covered 76% of the distance.</p>
+<p>His move is 1.75 seconds and 430 pixels across. That's about 328 pixels in the first 0.55 seconds, and the other 1.2 seconds go on the last 102.</p>
 
 <figure class="lanes">
   <svg id="lane0" viewBox="0 0 640 126" aria-hidden="true"></svg>
