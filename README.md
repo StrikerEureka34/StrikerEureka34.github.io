@@ -90,11 +90,12 @@ If the tick is green but the post is missing or looks wrong, check these in the 
 
 | Where | What it is |
 | --- | --- |
-| `_entries/` | my posts. The Santa one is an `.html` file with `layout: none` at the top, so it brings its own full page |
+| `_entries/` | my posts. The Santa one is an `.html` file, so it can have its own demos |
 | `images/` | pictures for posts |
-| `_config.yml` | site name and tagline |
+| `_config.yml` | site name and settings |
 | `index.md` | the intro on the home page |
 | `_layouts/post.html` | what goes around every post: date, title, link back |
+| `assets/style.css` | how the whole site looks |
 | `_includes/`, `santa/` | pictures the Santa post uses |
 | `taskmate/` | sends people to my TaskMate project, leave it alone |
 | `.github/workflows/jekyll.yml` | publishes the site |

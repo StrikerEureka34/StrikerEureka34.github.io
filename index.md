@@ -1,12 +1,19 @@
 ---
 layout: default
 ---
+<div class="home" markdown="1">
 
-I write here about things I build and tech I figure out along the way.
+# Ayush Kumar
 
+I'm a developer and AI engineer. I write here about things I build and tech I figure out along the way. The code is on [GitHub](https://github.com/StrikerEureka34), and I'm on [LinkedIn](https://linkedin.com/in/ayush-kumar-607a382a5) too.
+
+## $ ls posts/
+
+<ul>
 {% assign posts = site.entries | sort: "date" | reverse %}
 {% for post in posts %}
-### [{{ post.title }}]({{ post.url }})
-
-{{ post.date | date: "%d %b %Y" }}{% if post.description %} · {{ post.description }}{% endif %}
+  <li><a href="{{ post.url }}">{{ post.title }}</a>. {{ post.description }} <span class="small">{{ post.date | date: "%-d %b %Y" }}</span></li>
 {% endfor %}
+</ul>
+
+</div>

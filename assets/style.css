@@ -1,0 +1,37 @@
+/* light or dark, whatever the reader's computer is set to */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #16181b);
+  --ink: light-dark(#222, #d5d8dc);
+  --soft: light-dark(#666, #989ea6);
+  --line: light-dark(#bbb, #4a4f56);
+  --grid: light-dark(#dbe6f0, #282d33);
+  --link: light-dark(#0b5cad, #82b8f5);
+}
+
+body {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.65 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+
+h1 { font-size: 23px; line-height: 1.35; margin: 28px 0 4px; }
+h2 { font-size: 16px; margin: 40px 0 8px; }
+p, ul, ol, table, pre { max-width: 660px; margin: 0 0 16px; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+a { color: var(--link); }
+img { max-width: 100%; }
+td { padding: 1px 30px 1px 0; }
+code, pre { font: inherit; }
+pre { overflow-x: auto; padding-left: 22px; border-left: 1px solid var(--line); }
+
+.small, figcaption { font-size: 13px; color: var(--soft); }
+.end { margin-top: 40px; }
+
+/* home page starts a bit further down */
+.home { padding-top: 14vh; }
+.home li { margin: 0 0 12px; }
