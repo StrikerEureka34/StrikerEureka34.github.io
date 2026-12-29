@@ -2,23 +2,11 @@
 layout: default
 ---
 
-## Daily Learning Journal
+I write here about things I build and tech I figure out along the way.
 
-This website contains a day-wise record of what I study and learn.
-Each entry is dated and listed below.
+{% assign posts = site.entries | sort: "date" | reverse %}
+{% for post in posts %}
+### [{{ post.title }}]({{ post.url }})
 
-The purpose of this journal is:
-- To maintain consistency in learning
-- To track progress over time
-- To reflect on understanding and gaps
-
-All entries are written in simple language for clarity.
-
----
-
-## Daily Entries
-
-{% for entry in site.entries %}
-- **{{ entry.date | date: "%d %b %Y" }}** — [{{ entry.title }}]({{ entry.url }})
+{{ post.date | date: "%d %b %Y" }}{% if post.description %} · {{ post.description }}{% endif %}
 {% endfor %}
-
