@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{{ if .IsHome }}{{ site.Title }} | {{ site.Params.description }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ or .Description site.Params.description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+{{ block "main" . }}{{ end }}
+</body>
+</html>
