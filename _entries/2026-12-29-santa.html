@@ -240,10 +240,6 @@ distance = .375(.7) + .375(1) + .125
     back.setAttribute('transform', 'translate(0 0)');
     front.setAttribute('transform', 'translate(92 0)');
     group.append(back, front);
-
-    // his beard and fur are white, and so is this page in light mode
-    group.querySelectorAll('[fill="#fff"]').forEach(el => { el.setAttribute('fill', '#eef2f6'); el.setAttribute('stroke', '#a9b4bf'); });
-    group.querySelectorAll('[stroke="#fff"]').forEach(el => el.setAttribute('stroke', '#d3dbe3'));
     return group;
   };
 

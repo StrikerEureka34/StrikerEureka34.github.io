@@ -1,19 +1,19 @@
-/* light or dark, whatever the reader's computer is set to */
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#fff, #16181b);
-  --ink: light-dark(#222, #d5d8dc);
-  --soft: light-dark(#666, #989ea6);
-  --line: light-dark(#bbb, #4a4f56);
-  --grid: light-dark(#dbe6f0, #282d33);
-  --link: light-dark(#0b5cad, #82b8f5);
+  color-scheme: dark;
+  --paper: #16181b;
+  --ink: #d5d8dc;
+  --soft: #989ea6;
+  --line: #4a4f56;
+  --grid: #282d33;
+  --link: #82b8f5;
 }
+
+html { background: var(--paper); }
 
 body {
   max-width: 840px;
   margin: 0 auto;
   padding: 40px 20px 80px;
-  background: var(--paper);
   color: var(--ink);
   font: 15px/1.65 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 }
