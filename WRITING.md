@@ -101,4 +101,4 @@ If the tick is green, check that the file name ends in `.md` and that `draft: tr
 
 ## Change a section
 
-Each folder has an `_index.md` with the section's name, its one-line description, and a `weight` that sets the order on the home page (1 comes first). A new folder in `content` with its own `_index.md` becomes a new section.
+Each folder has an `_index.md` with the section's name, its one-line description, and a `weight` that sets the order of the options at the top (1 comes first). The home page opens the section with the newest post. A new folder in `content` with its own `_index.md` becomes a new section.

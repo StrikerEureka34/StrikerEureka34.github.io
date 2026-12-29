@@ -10,7 +10,7 @@
   --prompt: #16c60c;
 }
 
-html { background: var(--paper); }
+html { background: var(--paper); scrollbar-gutter: stable; } /* no sideways jump between sections */
 
 body {
   max-width: 840px;
@@ -34,6 +34,9 @@ pre { overflow-x: auto; padding-left: 22px; border-left: 1px solid var(--line); 
 .small, figcaption { font-size: 13px; color: var(--soft); }
 .end { margin-top: 40px; }
 
+.tabs { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 32px 0 14px; font-weight: bold; }
+.tabs a { padding: 0 6px; }
+.tabs a[aria-current] { background: var(--ink); color: var(--paper); text-decoration: none; }
 .posts li { margin: 0 0 12px; }
 
 .prompt { color: var(--prompt); }

@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{/* the home page opens the section with the newest post */}}
+{{ $open := . }}
+{{ if .IsHome }}{{ range first 1 site.RegularPages.ByDate.Reverse }}{{ $open = .CurrentSection }}{{ end }}{{ end }}
+
+<h1>{{ site.Title }}</h1>
+
+{{ site.Home.Content }}
+
+<nav class="tabs">
+<span class="prompt">$</span> ls
+{{ range site.Sections.ByWeight }}
+<a href="{{ .RelPermalink }}"{{ if eq . $open }} aria-current="true"{{ end }}>{{ .Section }}/</a>
+{{ end }}
+</nav>
+
+<p class="small">{{ $open.Description }}{{ if not $open.RegularPages }} Nothing here yet.{{ end }}</p>
+<ul class="posts">
+{{ range $open.RegularPages.ByDate.Reverse }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>. {{ .Description }} <span class="small">{{ .Date.Format "2 Jan 2006" }}</span></li>
+{{ end }}
+</ul>
+
+<p class="end"><span class="prompt">$</span> <span class="cursor"></span></p>
+{{ end }}
