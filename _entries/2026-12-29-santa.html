@@ -1,199 +1,132 @@
 ---
-layout: none
 title: "How I hid Santa in my GitHub README"
 description: "No JavaScript, no packages, one SVG file and a bit of Bézier maths."
+image: /santa/preview.png
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>How I hid Santa in my GitHub README</title>
-<meta name="viewport" content="width=device-width">
-<meta name="description" content="No JavaScript, no packages, one SVG file and a bit of Bézier maths.">
-<link rel="canonical" href="https://strikereureka34.github.io/santa/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="How I hid Santa in my GitHub README">
-<meta property="og:description" content="No JavaScript, no packages, one SVG file and a bit of Bézier maths.">
-<meta property="og:url" content="https://strikereureka34.github.io/santa/">
-<meta property="og:image" content="https://strikereureka34.github.io/santa/preview.png">
-<meta name="twitter:card" content="summary_large_image">
 <style>
-* { box-sizing: border-box; min-width: 0; }
-html { background: #101b38; color-scheme: dark; }
+figure { margin: 20px 0; }
+figure svg { display: block; width: 100%; height: auto; }
+#stage1 svg, #stage2 svg { border: 1px solid var(--line); }
+figcaption { margin-top: 6px; }
+.right { float: right; width: 300px; margin: 4px 0 16px 32px; }
 
-body {
-  margin: 0;
-  color: #e3eaf8;
-  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-  overflow-x: clip;
-}
-
-main, footer div { max-width: 780px; margin: auto; padding: 40px 20px 0; }
-h1 { font-size: 34px; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 24px; line-height: 1.3; margin: 56px 0 10px; }
-p { margin: 0 0 16px; }
-a { color: #8fc7ff; }
-.date { color: #a9b9da; }
-
-code, pre, output { font-family: ui-monospace, Consolas, Menlo, monospace; }
-code { font-size: .92em; }
-pre {
-  overflow-x: auto; margin: 0 0 16px; padding: 14px 16px;
-  background: #0a1222; border-radius: 6px;
-  font-size: 14px; line-height: 1.65;
-}
-
-button {
-  min-height: 44px; padding: 8px 14px;
-  font: inherit; font-size: 16px; line-height: 1.2;
-  color: inherit; background: #1d2d56;
-  border: 1px solid #45609c; border-radius: 6px; cursor: pointer;
-}
-button:hover { background: #26396b; }
-button[aria-pressed=true] { background: #ffcf56; border-color: #ffcf56; color: #1b1403; }
-input[type=range] { flex: 1 1 220px; height: 44px; margin: 0; accent-color: #ff5a5f; cursor: pointer; }
-:focus-visible { outline: 2px solid #ffcf56; outline-offset: 2px; }
-
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
-.stage svg { display: block; width: 100%; height: auto; }
-.readout output { color: #ffcf56; margin-right: 10px; white-space: nowrap; }
+button, select { font: inherit; padding: 4px 10px; }
+label { display: inline-block; padding: 6px 20px 6px 0; }
+input[type=checkbox] { width: 17px; height: 17px; vertical-align: -3px; }
+input[type=range] { vertical-align: middle; height: 32px; }
+#stage2 { margin-bottom: 6px; }
+.play { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.play input { flex: 1; min-width: 0; }
 
 .xray .win { opacity: .2; }
 .xray .pine { opacity: .3; }
 .xray .sl { opacity: 1 !important; } /* he's transparent until 4.55 s */
 
-.quiz { list-style: none; margin: 0 0 16px; padding: 0; }
-.quiz li {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px;
-  padding: 8px 0; border-bottom: 1px solid #2f437a;
-}
-.quiz div { display: flex; gap: 8px; }
-.quiz p { grid-column: 1 / -1; margin: 0; color: #b9c8e8; }
-
-.toy { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 16px 28px; align-items: center; }
-.toy svg { display: block; width: 100%; height: auto; }
-.toy p { margin: 0 0 4px; }
-.graph text { fill: #b9c8e8; font: 16px system-ui, sans-serif; }
 .magnet { cursor: grab; touch-action: none; outline: none; }
-.magnet:focus-visible .ring { stroke-width: 5; }
-.css { display: block; margin-top: 10px; color: #ffcf56; }
+.magnet:focus-visible .ring { stroke: var(--ink); stroke-width: 3; }
+#graph text { font-size: 15px; fill: var(--soft); }
+.lanes { clear: both; max-width: 660px; }
 
-#tier { display: block; width: 100%; height: auto; max-height: 340px; }
-
-footer { position: relative; margin-top: 130px; color: #13213f; background: #eaf3ff; color-scheme: light; }
-footer h2 { margin-top: 0; }
-footer a { color: #a81f2a; }
-footer button { background: #fff; }
-footer button:hover { background: #dbe8fa; }
-footer div { padding-top: 20px; padding-bottom: 48px; }
-footer .controls { padding: 0; }
-.hills { position: absolute; bottom: calc(100% - 1px); left: 0; width: 100%; height: 60px; }
-footer .road { height: 110px; margin-bottom: 16px; padding: 0; position: relative; overflow: hidden; border-bottom: 2px solid #b9cde9; }
+.road { position: relative; height: 105px; overflow: hidden; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .road svg { position: absolute; bottom: 0; left: 0; width: 170px; height: auto; visibility: hidden; }
 
 @media (max-width: 640px) {
-  .toy { grid-template-columns: minmax(0, 1fr); }
-  .graph { max-width: 320px; }
-}
-@media (max-width: 440px) {
-  .quiz li { grid-template-columns: minmax(0, 1fr); }
+  .right { float: none; width: auto; max-width: 320px; margin: 20px 0; }
 }
 </style>
-</head>
-<body>
-<main>
-  <h1>How I hid Santa in my GitHub README</h1>
-  <p class="date">29 December 2026</p>
 
-  <p>I redid my GitHub README for Christmas. The lights on the tree go out, Santa comes out from behind the terminal, leaves a new bulb and goes. What I didn't know going in is that you can't use any external packages in there, so this is how it works without them.</p>
-  <p>Drag the slider and see if you can spot him.</p>
+<p>I redid my GitHub README for Christmas. The lights on the tree go out, Santa comes out from behind the terminal, leaves a new bulb and goes. Drag the slider and see if you can spot him.</p>
 
-  <div class="stage" id="stage1">{% include santa-banner.svg %}</div>
-  <div class="controls">
+<figure>
+  <div id="stage1">{% include santa-banner.svg %}</div>
+  <div class="play">
     <button id="play1">Pause</button>
     <input type="range" id="time" min="0" max="22" step="0.05" value="0" aria-label="Time in seconds">
   </div>
-  <p class="readout"><output id="sum" for="time">0.00 / 22 = 0.00%</output> <span id="caption"></span></p>
+  <figcaption><span id="sum">0.00 / 22 = 0.00%</span> &nbsp; <span id="caption"></span></figcaption>
+</figure>
 
-  <h2>Timing</h2>
-  <p>The whole thing is one 22 second loop. Santa shows up at 4.55 seconds, parks at 6.3, leaves at 9.8 and is gone by 11.6. CSS keyframes want percentages and not seconds, so every time gets divided by 22:</p>
-<pre>4.55 / 22 = 20.68%   starts moving
-6.3  / 22 = 28.64%   parked
-9.8  / 22 = 44.55%   leaves
-11.6 / 22 = 52.73%   gone</pre>
-  <p>The lights and the typing use the same 22 seconds, so everything stays in step. A small Python function does the dividing.</p>
+<p>What I didn't know going in is that you can't use any external packages in there. GitHub shows an SVG in a README as an image, same as it would a PNG. So these don't work:</p>
+<ul>
+  <li>JavaScript, which means no animation libraries either</li>
+  <li>Google Fonts, or anything else it would have to download</li>
+  <li>hover, because the image has no idea where your mouse is</li>
+</ul>
+<p>CSS animations do still play, so the whole banner is done with those. The drawing, the text and the CSS are all packed into one file, and it comes to about 32 KB.</p>
 
-  <h2>What GitHub blocks</h2>
-  <p>GitHub shows an SVG in a README as an image, same as it would a PNG. Have a guess which of these still work:</p>
-  <ul class="quiz" id="quiz"></ul>
-  <p>So it all has to be packed into one file: the drawing, the text and the CSS that moves it. It comes to about 32 KB.</p>
+<h2>Timing</h2>
+<p>The whole thing is one 22 second loop. CSS keyframes want percentages and not seconds, so every time gets divided by 22. For Santa that's:</p>
+<table>
+  <tr><td>4.55</td><td>20.68%</td><td>starts moving</td></tr>
+  <tr><td>6.3</td><td>28.64%</td><td>parked</td></tr>
+  <tr><td>9.8</td><td>44.55%</td><td>leaves</td></tr>
+  <tr><td>11.6</td><td>52.73%</td><td>gone</td></tr>
+</table>
+<p>The lights and the typing use the same 22 seconds, so everything stays in step. A small Python function does the dividing.</p>
 
-  <h2>Hiding him</h2>
-  <p>SVG has no z-index. Things stack in the order you draw them, so Santa is drawn before the tree and the terminal, and both of them cover him. X-ray shows where he's waiting. The other button draws him last, which ruins it.</p>
-  <div class="controls">
-    <button id="xray" aria-pressed="false">X-ray</button>
-    <button id="last" aria-pressed="false">Draw Santa last</button>
-    <button id="play2">Pause</button>
-  </div>
-  <div class="stage" id="stage2"></div>
+<h2>Hiding him</h2>
+<p>SVG has no z-index. Things stack in the order you draw them, so Santa is drawn before the tree and the terminal, and both of them cover him. If you draw him last it's ruined:</p>
 
-  <h2>The braking maths</h2>
-  <p>If he moves at one speed he looks like a sticker sliding across. He has to come in fast and slow down before he stops. CSS has <code>cubic-bezier</code> for this and it takes four numbers. The ones I used are <code>.2, .7, .3, 1</code>.</p>
-  <p>They're really two points, (.2, .7) and (.3, 1). I think of them as two magnets pulling on a line. Across is time and up is distance, so where the line is steep he's fast and where it's flat he's slow.</p>
-  <p>The formula is the same for time and distance. t goes from 0 to 1 along the line, and p1 and p2 come from the two points:</p>
-<pre>3(1-t)²t·p1 + 3(1-t)t²·p2 + t³
+<figure>
+  <div id="stage2"></div>
+  <label><input type="checkbox" id="last"> draw Santa last</label>
+  <label><input type="checkbox" id="xray"> x-ray, to see where he waits</label>
+  <button id="play2">Pause</button>
+</figure>
 
-with t = 0.5
-time     = .375(.2) + .375(.3) + .125 = .3125
-distance = .375(.7) + .375(1)  + .125 = .7625</pre>
-  <p>So 31% of the way through the time, he's already covered 76% of the distance. His move is 1.75 seconds and 430 pixels across. That's about 328 pixels in the first 0.55 seconds, and the other 1.2 seconds go on the last 102. That's the braking.</p>
-  <p>Drag the red and blue points to change it. He leaves a dot every tenth of the trip, so wide gaps mean he was fast.</p>
-  <div class="controls" id="presets"></div>
-  <div class="toy">
-    <svg class="graph" id="graph" viewBox="0 0 360 450">
-      <path d="M50 130H330V410H50Z" fill="#0a1222" stroke="#45609c"/>
-      <path d="M50 410L330 130" stroke="#6b83b8" stroke-width="2" stroke-dasharray="5 7"/>
-      <text x="190" y="438" text-anchor="middle">time</text>
-      <text x="28" y="270" text-anchor="middle" transform="rotate(-90 28 270)">distance</text>
-      <path id="arms" fill="none" stroke="#b9c8e8" stroke-width="2"/>
-      <path id="curve" fill="none" stroke="#ffcf56" stroke-width="4"/>
-      <circle id="now" r="7" fill="#fff"/>
-      <g class="magnet" id="m0" tabindex="0" role="slider" aria-label="First point. Use the arrow keys."><circle r="28" fill="transparent"/><circle class="ring" r="13" fill="#ff5a5f" stroke="#fff" stroke-width="2"/></g>
-      <g class="magnet" id="m1" tabindex="0" role="slider" aria-label="Second point. Use the arrow keys."><circle r="28" fill="transparent"/><circle class="ring" r="13" fill="#3d9fd4" stroke="#fff" stroke-width="2"/></g>
-    </svg>
-    <div>
-      <p>With your curve</p>
-      <svg id="lane0" viewBox="0 0 640 130" aria-hidden="true"></svg>
-      <p>At one speed</p>
-      <svg id="lane1" viewBox="0 0 640 130" aria-hidden="true"></svg>
-      <output class="css" id="css"></output>
-    </div>
-  </div>
+<h2>Slowing him down</h2>
 
-  <h2>The snow</h2>
-  <p>The edges of the tree are Bézier curves too, so the snow uses the same formula, only with x and y in place of time and distance. You take a few points along the edge and join them with straight lines. With 2 points it misses the tree. I used 7 for each patch of snow.</p>
-  <div class="controls">
-    <label for="points">Points: <output id="pointsNow" for="points">2</output></label>
-    <input type="range" id="points" min="2" max="12" value="2">
-  </div>
-  <svg id="tier" viewBox="490 196 300 160" role="img" aria-label="One layer of the tree with snow along its edges"></svg>
+<figure class="right">
+  <svg id="graph" viewBox="22 8 326 436">
+    <path id="paper" stroke="var(--grid)" stroke-width="1"/>
+    <path d="M50 18V410H330" fill="none" stroke="var(--soft)" stroke-width="1.5"/>
+    <path d="M50 410L330 130" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <text x="190" y="434" text-anchor="middle">time</text>
+    <text x="38" y="270" text-anchor="middle" transform="rotate(-90 38 270)">distance</text>
+    <path id="arms" fill="none" stroke="var(--soft)" stroke-width="1.5"/>
+    <path id="curve" fill="none" stroke="var(--ink)" stroke-width="3"/>
+    <circle id="now" r="6" fill="var(--ink)"/>
+    <g class="magnet" id="m0" tabindex="0" role="slider" aria-label="First point. Use the arrow keys."><circle r="28" fill="transparent"/><circle class="ring" r="11" fill="#d9434a"/></g>
+    <g class="magnet" id="m1" tabindex="0" role="slider" aria-label="Second point. Use the arrow keys."><circle r="28" fill="transparent"/><circle class="ring" r="11" fill="#267cb9"/></g>
+  </svg>
+  <figcaption>Drag the red and blue points, or pick one: <select id="presets" aria-label="Curve"></select><br><code id="css"></code></figcaption>
+</figure>
 
-  <h2>Every night</h2>
-  <p>A GitHub Action runs the Python script a little after midnight and adds one bulb to the tree. From 1 January Santa is gone, and it's a flickering bulb that gets fixed with a commit.</p>
-  <p>There was one bug before it went live. The fireworks should stop after 3 January, but the check was <code>today.day &gt; 3</code>, so they'd have come back on 1 February. It compares the full date now.</p>
-</main>
+<p>If he moves at one speed he looks like a sticker sliding across. He has to come in fast and slow down before he stops. CSS has <code>cubic-bezier</code> for this and it takes four numbers. The ones I used are .2, .7, .3 and 1.</p>
+<p>They're really two points, (.2, .7) and (.3, 1). I think of them as two magnets pulling on a line. Across is time and up is distance, so where the line is steep he's fast and where it's flat he's slow.</p>
+<p>The formula is the same for time and distance. t goes from 0 to 1 along the line, and p1 and p2 come from the two points:</p>
+<pre>3(1-t)²t·p1 + 3(1-t)t²·p2 + t³</pre>
+<p>Putting in t = 0.5:</p>
+<pre>time     = .375(.2) + .375(.3) + .125
+         = .3125
+distance = .375(.7) + .375(1) + .125
+         = .7625</pre>
+<p>So 31% of the way through the time, he's already covered 76% of the distance. His move is 1.75 seconds and 430 pixels across. That's about 328 pixels in the first 0.55 seconds, and the other 1.2 seconds go on the last 102.</p>
 
-<footer>
-  <svg class="hills" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#c9dcf4" d="M0 40Q200 0 480 26T900 20T1200 14V70H0Z"/><path fill="#eaf3ff" d="M0 56Q260 24 560 48T1200 36V70H0Z"/></svg>
-  <div>
-    <h2>Call him back</h2>
-    <p>He'll use whatever curve you left up there.</p>
-    <div class="road" id="road"></div>
-    <div class="controls"><button id="call">Call Santa</button></div>
-    <p>The Santa idea was mine, though I did ask if it was a stretch. I took help from Claude to build it, like getting the pixel coordinates right so the transitions come out smooth.</p>
-    <p>The live version is on <a href="https://github.com/StrikerEureka34">my GitHub profile</a> and the code is in <a href="https://github.com/StrikerEureka34/StrikerEureka34/blob/main/tree.py">tree.py</a>. This page keeps a copy from 29 December, since he's only there till New Year. <a href="/">Other posts</a>.</p>
-  </div>
-</footer>
+<figure class="lanes">
+  <svg id="lane0" viewBox="0 0 640 126" aria-hidden="true"></svg>
+  <svg id="lane1" viewBox="0 0 640 126" aria-hidden="true"></svg>
+  <figcaption>Top: the curve in the graph. Bottom: one speed. There's a dot every tenth of the trip, so wide gaps mean he was fast.</figcaption>
+</figure>
+
+<h2>Snow</h2>
+
+<figure class="right">
+  <svg id="tier" viewBox="500 192 280 164" role="img" aria-label="One layer of the tree with snow along its edges"></svg>
+  <figcaption><input type="range" id="points" min="2" max="12" value="2" aria-label="Number of points"> <span id="pointsNow">2</span> points</figcaption>
+</figure>
+
+<p>The edges of the tree are Bézier curves too, so the snow uses the same formula, only with x and y in place of time and distance. You take a few points along the edge and join them with straight lines.</p>
+<p>With 2 points it misses the tree. I used 7 for each patch of snow.</p>
+
+<h2>Other bits</h2>
+<p>A GitHub Action runs the Python script a little after midnight and adds one bulb to the tree. From 1 January Santa is gone, and it's a flickering bulb that gets fixed with a commit.</p>
+<p>There was one bug before it went live. The fireworks should stop after 3 January, but the check was <code>today.day &gt; 3</code>, so they'd have come back on 1 February. It compares the full date now.</p>
+<p>The Santa idea was mine, though I did ask if it was a stretch. I took help from Claude to build it, like getting the pixel coordinates right so the transitions come out smooth.</p>
+<p>The live version is on <a href="https://github.com/StrikerEureka34">my GitHub profile</a> and the code is in <a href="https://github.com/StrikerEureka34/StrikerEureka34/blob/main/tree.py">tree.py</a>. This page keeps a copy from 29 December, since he's only there till New Year.</p>
+
+<p><button id="call">Call Santa back</button> &nbsp;<span class="small">he'll use whatever curve you left in the graph</span></p>
+<div class="road" id="road"></div>
 
 <script>
 {
@@ -254,7 +187,10 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
     [12, 'Happy 2027.'],
   ];
 
-  $('stage2').append($('stage1').querySelector('svg').cloneNode(true));
+  const crop = $('stage1').querySelector('svg').cloneNode(true);
+  crop.setAttribute('viewBox', '0 134 840 306');
+  crop.removeAttribute('height');
+  $('stage2').append(crop);
 
   const first = player($('stage1'), $('play1'), 0, LOOP);
   first.onTick = second => {
@@ -274,52 +210,18 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
   const second = player($('stage2'), $('play2'), 3.2, 12);
   second.start(calm ? 4.7 : 3.2);
 
-  // quiz
-
-  const quiz = [
-    ['JavaScript', false, "Scripts don't run inside an image, so no animation libraries either."],
-    ['A Google Font', false, "An image can't download anything. It uses a font you already have."],
-    ['CSS animations', true, 'These still play. The whole banner is done with them.'],
-    ['Hover effects', false, "The image has no idea where your mouse is."],
-    ['Your "reduce motion" setting', true, 'CSS can read it. If you have it on, you just get the finished tree with no movement.'],
-  ];
-
-  $('quiz').innerHTML = quiz.map(([name]) =>
-    `<li><b>${name}</b><div><button>Works</button><button>Blocked</button></div><p role="status"></p></li>`).join('');
-
-  [...$('quiz').children].forEach((row, number) => {
-    const [, works, why] = quiz[number];
-    row.querySelectorAll('button').forEach((button, choice) => {
-      button.onclick = () => {
-        row.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === button));
-        const verdict = document.createElement('strong');
-        const right = works === (choice === 0);
-        verdict.textContent = `${right ? 'Yes' : 'Nope'}, ${works ? 'it works' : "it's blocked"}. `;
-        row.querySelector('p').replaceChildren(verdict, why);
-      };
-    });
-  });
-
   // x-ray and draw order
 
-  const toggle = button => {
-    const on = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', on);
-    return on;
+  $('xray').onchange = () => {
+    $('stage2').classList.toggle('xray', $('xray').checked);
+    if ($('xray').checked && second.playing) second.seek(3.2); // back to him waiting
   };
 
-  $('xray').onclick = () => {
-    const on = toggle($('xray'));
-    $('stage2').classList.toggle('xray', on);
-    if (on && second.playing) second.seek(3.2); // back to him waiting
-  };
-
-  $('last').onclick = () => {
+  $('last').onchange = () => {
     const santa = $('stage2').querySelector('.santa');
-    const onTop = toggle($('last'));
     const now = second.playing ? 4.3 : second.time();
 
-    if (onTop) santa.parentNode.append(santa);
+    if ($('last').checked) santa.parentNode.append(santa);
     else santa.parentNode.insertBefore(santa, $('stage2').querySelector('.pine'));
 
     second.seek(now); // moving an element restarts its animation
@@ -334,6 +236,7 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
     const back = sleigh.cloneNode(true);
 
     back.firstElementChild.setAttribute('d', 'M22 -46Q48 -30 78 -38'); // shorter reins
+    back.firstElementChild.setAttribute('stroke', '#b09a66');
     back.setAttribute('transform', 'translate(0 0)');
     front.setAttribute('transform', 'translate(92 0)');
     group.append(back, front);
@@ -343,10 +246,10 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
   // the curve
 
   const presets = [
-    ['Stopping', [.2, .7, .3, 1]],
-    ['Leaving', [.6, 0, .8, .5]],
-    ['One speed', [.33, .33, .67, .67]],
-    ['Overshoot', [.3, 1.4, .6, 1.15]],
+    ['how he stops', [.2, .7, .3, 1]],
+    ['how he leaves', [.6, 0, .8, .5]],
+    ['one speed', [.33, .33, .67, .67]],
+    ['overshoot', [.3, 1.4, .6, 1.15]],
   ];
   const TRIP = 1750; // ms, the same as in the banner
   const REST = 900;
@@ -370,12 +273,12 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
   const laneX = distance => 50 + distance * 380;
 
   const lanes = [$('lane0'), $('lane1')].map((svg, number) => {
-    const dots = make('g', { fill: number ? '#6b83b8' : '#ffcf56' });
-    for (let i = 0; i <= 10; i++) dots.append(make('circle', { r: 5, cy: 118 }));
+    const dots = make('g', { fill: number ? 'var(--line)' : 'var(--ink)' });
+    for (let i = 0; i <= 10; i++) dots.append(make('circle', { r: 4, cy: 116 }));
 
     const santa = make('g', number ? { opacity: .55 } : {});
     santa.append(ride());
-    svg.append(make('path', { d: 'M0 106H640', stroke: '#c9dcf4', 'stroke-width': 3 }), dots, santa);
+    svg.append(make('path', { d: 'M0 106H640', stroke: 'var(--line)', 'stroke-width': 1.5 }), dots, santa);
 
     return {
       dots: [...dots.children],
@@ -412,8 +315,8 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
       lanes[1].dots[i].setAttribute('cx', laneX(i / 10));
     }
 
-    [...$('presets').children].forEach((button, i) =>
-      button.setAttribute('aria-pressed', String(presets[i][1]) === String(magnets)));
+    const match = presets.findIndex(([, numbers]) => String(numbers) === String(magnets));
+    $('presets').value = match < 0 ? 'yours' : match;
 
     if (calm) showAt(1);
   };
@@ -424,10 +327,15 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
     drawToy();
   };
 
-  $('presets').innerHTML = presets.map(([name]) => `<button>${name}</button>`).join('');
-  [...$('presets').children].forEach((button, i) => {
-    button.onclick = () => { magnets = [...presets[i][1]]; drawToy(); };
-  });
+  $('presets').innerHTML = presets.map(([name], i) => `<option value="${i}">${name}</option>`).join('')
+    + '<option value="yours" hidden>yours</option>';
+  $('presets').onchange = () => { magnets = [...presets[$('presets').value][1]]; drawToy(); };
+
+  // graph paper, one square is a tenth
+  let paper = '';
+  for (let i = 0; i <= 10; i++) paper += `M${50 + i * 28} 18V410`;
+  for (let i = 0; i <= 14; i++) paper += `M50 ${410 - i * 28}H330`;
+  $('paper').setAttribute('d', paper);
 
   [0, 1].forEach(i => {
     const magnet = $('m' + i);
@@ -436,8 +344,8 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
     magnet.onpointermove = event => {
       if (!magnet.hasPointerCapture(event.pointerId)) return;
       const box = $('graph').getBoundingClientRect();
-      const scale = 360 / box.width;
-      moveMagnet(i, ((event.clientX - box.left) * scale - 50) / 280, (410 - (event.clientY - box.top) * scale) / 280);
+      const scale = 326 / box.width; // the graph's viewBox starts at 22, 8 and is 326 wide
+      moveMagnet(i, ((event.clientX - box.left) * scale + 22 - 50) / 280, (410 - 8 - (event.clientY - box.top) * scale) / 280);
     };
     magnet.onkeydown = event => {
       const step = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, .05], ArrowDown: [0, -.05] }[event.key];
@@ -476,7 +384,7 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
     const count = +$('points').value;
     $('pointsNow').textContent = count;
 
-    let art = `<path fill="#14563f" d="M640 205${side(-1)}Z"/><path fill="#0f4634" d="M640 205${side(1)}Z"/>`;
+    let art = `<path fill="#1b3363" d="M500 192H780V356H500Z"/><path fill="#14563f" d="M640 205${side(-1)}Z"/><path fill="#0f4634" d="M640 205${side(1)}Z"/>`;
     for (const s of [-1, 1]) {
       const spots = Array.from({ length: count }, (_, i) => onEdge(s, .05 + .9 * i / (count - 1)).map(n => n.toFixed(1)));
       art += `<path fill="none" stroke="#eef6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M${spots.map(p => p.join(' ')).join('L')}"/>`;
@@ -513,5 +421,3 @@ distance = .375(.7) + .375(1)  + .125 = .7625</pre>
   };
 }
 </script>
-</body>
-</html>

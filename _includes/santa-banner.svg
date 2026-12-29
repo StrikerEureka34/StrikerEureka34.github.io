@@ -67,7 +67,7 @@
     <stop offset="1" stop-color="#ffe28a" stop-opacity="0"/>
   </radialGradient>
   <clipPath id="card">
-    <rect width="840" height="440" rx="14"/>
+    <rect width="840" height="440"/>
   </clipPath>
 </defs>
 <g clip-path="url(#card)">
