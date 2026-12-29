@@ -90,7 +90,7 @@ If the tick is green but the post is missing or looks wrong, check these in the 
 
 | Where | What it is |
 | --- | --- |
-| `_entries/` | my posts. The Santa one is an `.html` file with `layout: null` at the top, so it brings its own full page |
+| `_entries/` | my posts. The Santa one is an `.html` file with `layout: none` at the top, so it brings its own full page |
 | `images/` | pictures for posts |
 | `_config.yml` | site name and tagline |
 | `index.md` | the intro on the home page |
