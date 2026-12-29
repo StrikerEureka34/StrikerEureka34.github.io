@@ -8,6 +8,7 @@ show_downloads: false
 repository: StrikerEureka34/StrikerEureka34.github.io
 
 future: true
+strict_front_matter: true  # stop the build if the top of a post is broken
 
 collections:
   entries:
