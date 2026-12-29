@@ -1,8 +1,0 @@
-<p class="small">{{ .Description }}{{ if not .RegularPages }} Nothing here yet.{{ end }}</p>
-{{ with .RegularPages.ByDate.Reverse }}
-<ul class="posts">
-{{ range . }}
-  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>. {{ .Description }} <span class="small">{{ .Date.Format "2 Jan 2006" }}</span></li>
-{{ end }}
-</ul>
-{{ end }}

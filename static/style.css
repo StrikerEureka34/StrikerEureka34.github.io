@@ -10,30 +10,33 @@
   --prompt: #16c60c;
 }
 
-html { background: var(--paper); }
+html { background: var(--paper); scrollbar-gutter: stable; } /* no sideways jump between sections */
 
 body {
   max-width: 840px;
   margin: 0 auto;
   padding: 40px 20px 80px;
   color: var(--ink);
-  font: 15px/1.65 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  font: 15px/1.75 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 }
 
 h1 { font-size: 23px; line-height: 1.35; margin: 28px 0 4px; }
-h2 { font-size: 16px; margin: 40px 0 8px; }
-p, ul, ol, table, pre { max-width: 660px; margin: 0 0 16px; }
+h2 { font-size: 17px; margin: 72px 0 18px; }
+p, ul, ol, table, pre { max-width: 660px; margin: 0 0 24px; }
 ul, ol { padding-left: 22px; }
-li { margin: 4px 0; }
+li { margin: 10px 0; }
 a { color: var(--link); }
 img { max-width: 100%; }
-td { padding: 1px 30px 1px 0; }
+td { padding: 5px 34px 5px 0; }
 code, pre { font: inherit; }
 pre { overflow-x: auto; padding-left: 22px; border-left: 1px solid var(--line); background: none !important; } /* Hugo adds its own background */
 
 .small, figcaption { font-size: 13px; color: var(--soft); }
-.end { margin-top: 40px; }
+.end { margin-top: 56px; }
 
+.tabs { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 32px 0 14px; font-weight: bold; }
+.tabs a { padding: 0 6px; }
+.tabs a[aria-current] { background: var(--ink); color: var(--paper); text-decoration: none; }
 .posts li { margin: 0 0 12px; }
 
 .prompt { color: var(--prompt); }
