@@ -1,5 +1,6 @@
-title: "Daily Learning Journal"
-description: "A day-wise record of what I study and learn"
+title: "Ayush Kumar"
+description: "Developer and AI engineer"
+url: https://strikereureka34.github.io
 theme: jekyll-theme-minimal
 
 author: "Ayush Kumar"
@@ -7,8 +8,16 @@ show_downloads: false
 repository: StrikerEureka34/StrikerEureka34.github.io
 
 future: true
+strict_front_matter: true  # stop the build if the top of a post is broken
 
 collections:
   entries:
     output: true
-    sort_by: date
+    permalink: /:title/
+
+# Posts in _entries only need a title. The date and link come from the file name.
+defaults:
+  - scope:
+      type: entries
+    values:
+      layout: post
